@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /upload
+Disallow: /login
+Disallow: /signup
+
+Sitemap: http://localhost:3001/sitemap.xml

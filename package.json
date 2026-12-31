@@ -1,0 +1,15 @@
+{
+  "name": "newsocial-web",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Lightweight SSR multi-topic social community platform (Reddit-style SEO + DiscussionForumPosting + VideoObject/ImageObject)",
+  "main": "server.js",
+  "scripts": {
+    "build": "echo build ok",
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

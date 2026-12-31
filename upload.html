@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Upload Photo or Video | PulseHub</title>
+<meta name="description" content="Share photos and short videos with the PulseHub community. Auto-extract hashtags, detect location, manage your creator profile, and publish directly.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="http://localhost:3001/upload">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PulseHub">
+<meta property="og:url" content="http://localhost:3001/upload">
+<meta property="og:title" content="Upload Photo or Video | PulseHub">
+<meta property="og:description" content="Upload photos (up to 15MB) and short videos (up to 90s · 20MB total/day) to PulseHub with automatic #hashtag extraction and link previews.">
+<meta property="og:image" content="/assets/brand-logo.svg">
+
+<link rel="icon" type="image/svg+xml" href="/assets/brand-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f4f7fb;--card:#ffffff;--ink:#0d2038;--mute:#53647c;--line:#dbe3ee;
+  --blue:#1d4ed8;--blue-d:#173fb0;--sun:#ffc533;--ok:#0b8a5b;--err:#dc2626;--soft:#eaf0f8;
+  --surface:#f8fafd;
+}
+*{box-sizing:border-box;margin:0}
+body{
+  font:15.5px/1.55 "Hanken Grotesk",system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--ink);min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:"Bricolage Grotesque","Hanken Grotesk",sans-serif;line-height:1.18;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.shell{max-width:1000px;margin:0 auto;padding:24px 16px 64px}
+
+header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(244,247,251,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand-row{display:flex;align-items:center;gap:20px;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.2rem "Bricolage Grotesque",sans-serif;flex:none}
+.brand i{font-style:normal;color:var(--blue)}
+.top-nav{display:flex;align-items:center;gap:16px;font-size:.92rem;font-weight:600;color:var(--mute)}
+.top-nav a:hover{color:var(--ink)}
+.top-nav a[aria-current="page"]{color:var(--blue);font-weight:700}
+@media(max-width:680px){.top-nav{display:none}}
+
+.nav-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;font-size:.84rem;font-weight:700;color:var(--ink);
+  transition:border-color .15s,background .15s,transform .15s;white-space:nowrap;
+}
+.pill-btn:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}
+.pill-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.pill-btn.is-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill-btn.is-primary:hover:not(:disabled){background:var(--blue-d);border-color:var(--blue-d)}
+.pill-btn.is-soft{background:var(--soft);border-color:transparent;color:var(--blue)}
+.pill-btn.is-soft:hover:not(:disabled){background:#dfe8f7;border-color:transparent}
+
+.page-head{margin-bottom:20px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.page-head h1{font-size:clamp(1.5rem,3vw,1.95rem);color:var(--ink)}
+.page-head p{color:var(--mute);font-size:.95rem;margin-top:4px}
+.quota-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:6px 13px;font-size:.82rem;font-weight:700;color:var(--mute);
+}
+.quota-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.quota-dot.warn{background:#d97706}
+
+.layout{display:grid;grid-template-columns:1fr 345px;gap:20px;align-items:start}
+@media(max-width:880px){.layout{grid-template-columns:1fr}}
+
+.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:22px;box-shadow:0 6px 24px rgba(13,32,56,.05);
+}
+
+.banner{
+  padding:12px 15px;border-radius:12px;font-size:.9rem;font-weight:600;
+  margin-bottom:16px;display:none;
+}
+.banner.show{display:block}
+.banner.err{background:#fef2f2;border:1px solid #fecaca;color:var(--err)}
+.banner.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:var(--ok)}
+
+.guest-card{
+  background:linear-gradient(135deg,#eef4ff,#f8fafd);
+  border:1px solid #cfe0fc;border-radius:16px;padding:18px 20px;
+  margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.guest-copy h2{font-size:1.1rem;color:var(--ink);margin-bottom:3px}
+.guest-copy p{font-size:.88rem;color:var(--mute)}
+.guest-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Media Dropzone */
+.dropzone{
+  border:2px dashed #c4d3e7;border-radius:16px;background:var(--surface);
+  padding:28px 18px;text-align:center;cursor:pointer;
+  transition:border-color .16s,background .16s;margin-bottom:18px;
+}
+.dropzone:hover,.dropzone.dragover{border-color:var(--blue);background:#eef4ff}
+.dz-icon{
+  width:52px;height:52px;margin:0 auto 10px;border-radius:14px;
+  background:#e0ebff;color:var(--blue);display:grid;place-items:center;
+}
+.dz-title{font-weight:800;font-size:1rem;color:var(--ink);margin-bottom:4px}
+.dz-sub{font-size:.84rem;color:var(--mute);margin-bottom:12px}
+.dz-specs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.spec-tag{
+  font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);color:var(--mute);
+}
+
+.preview-box{
+  position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:var(--surface);margin-bottom:18px;
+}
+.preview-media{width:100%;max-height:420px;object-fit:contain;display:block;background:#eef3f9}
+.preview-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 14px;background:var(--card);border-top:1px solid var(--line);
+  font-size:.82rem;color:var(--mute);font-weight:600;
+}
+.remove-btn{
+  padding:5px 12px;border-radius:999px;background:#fef2f2;color:var(--err);
+  border:1px solid #fecaca;font-weight:700;font-size:.8rem;
+}
+.remove-btn:hover{background:#fee2e2}
+
+/* Form controls */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:15px}
+.field-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.field label{font-size:.8rem;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.char-count{font-size:.78rem;color:var(--mute);font-weight:600}
+.input,.select,.textarea{
+  width:100%;padding:11px 13px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);font:inherit;font-size:.94rem;
+  transition:border-color .15s,background .15s;
+}
+.input:focus,.select:focus,.textarea:focus{outline:none;border-color:var(--blue);background:var(--card)}
+.textarea{resize:vertical;min-height:118px}
+.input-row{display:flex;gap:8px;align-items:center}
+.input-row .input{flex:1}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.grid-2{grid-template-columns:1fr}}
+
+/* Live auto-extracted hashtags row */
+.tags-preview{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;
+}
+.tags-preview-label{font-size:.76rem;font-weight:700;color:var(--mute)}
+.tag-chip{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  background:#eef4ff;border:1px solid #cfe0fc;color:var(--blue);font-size:.77rem;font-weight:700;
+}
+
+/* Auto-detected Link Preview Card */
+.link-prev-card{
+  display:flex;align-items:center;gap:12px;padding:11px 13px;margin-bottom:15px;
+  border-radius:14px;background:var(--surface);border:1px solid #cfe0fc;position:relative;
+}
+.link-prev-thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;background:#e2eaf6}
+.link-prev-body{min-width:0;flex:1}
+.link-prev-dom{font-size:.73rem;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.03em}
+.link-prev-title{font-size:.88rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link-prev-desc{font-size:.78rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link-prev-close{
+  padding:4px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);
+  font-size:.76rem;font-weight:700;color:var(--mute);flex:none;
+}
+.link-prev-close:hover{color:var(--err);border-color:#fecaca}
+
+.niche-helper{
+  display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;
+  color:var(--blue);background:var(--soft);padding:3px 10px;border-radius:999px;
+}
+.niche-helper:hover{background:#dbe7fb}
+
+.prog-wrap{margin:14px 0;display:none}
+.prog-wrap.show{display:block}
+.prog-head{display:flex;justify-content:space-between;font-size:.83rem;font-weight:700;color:var(--ink);margin-bottom:6px}
+.prog-track{height:9px;border-radius:999px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),#3b82f6);transition:width .18s ease}
+
+.submit-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
+.submit-note{font-size:.82rem;color:var(--mute)}
+.publish-btn{
+  padding:12px 24px;border-radius:999px;background:var(--blue);color:#fff;
+  font-weight:800;font-size:.96rem;box-shadow:0 8px 20px rgba(29,78,216,.22);
+  transition:background .15s,transform .15s,opacity .15s;
+}
+.publish-btn:hover:not(:disabled){background:var(--blue-d);transform:translateY(-1px)}
+.publish-btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none;transform:none}
+
+.success-box{
+  margin-top:16px;padding:18px;border-radius:16px;
+  background:#ecfdf5;border:1px solid #a7f3d0;
+}
+.success-box h3{font-size:1.08rem;color:#065f46;margin-bottom:4px}
+.success-box p{font-size:.88rem;color:#047857;margin-bottom:12px}
+.success-acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Session Recent Published Tray */
+.recent-tray{
+  margin-top:18px;padding-top:16px;border-top:1px solid var(--line);
+}
+.recent-tray h3{font-size:.95rem;margin-bottom:10px;color:var(--ink)}
+.recent-list{display:grid;gap:9px}
+.recent-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);
+}
+.recent-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.recent-thumb{width:42px;height:42px;border-radius:8px;object-fit:cover;background:#e2eaf6;flex:none}
+.recent-meta{min-width:0;flex:1}
+.recent-title{font-size:.86rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent-sub{font-size:.75rem;color:var(--mute);font-weight:600}
+.recent-acts{display:flex;gap:6px;flex-wrap:wrap}
+.recent-acts .pill-btn{padding:4px 10px;font-size:.76rem}
+
+/* Creator Sidebar */
+.creator-card-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.avatar-drop{
+  position:relative;width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;cursor:pointer;
+  background:linear-gradient(135deg,#2f6bff,#102a8f);color:#fff;
+  display:grid;place-items:center;font:800 1.28rem "Bricolage Grotesque",sans-serif;
+  border:2px solid var(--card);box-shadow:0 4px 12px rgba(13,32,56,.12);
+  transition:box-shadow .15s,transform .15s;
+}
+.avatar-drop.dragover{box-shadow:0 0 0 3px var(--blue);transform:scale(1.05)}
+.avatar-drop img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-drop-cap{
+  position:absolute;inset:0;background:rgba(13,32,56,.62);color:#fff;
+  font-size:.66rem;font-weight:800;display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .15s;text-align:center;
+}
+.avatar-drop:hover .avatar-drop-cap,.avatar-drop.dragover .avatar-drop-cap{opacity:1}
+.creator-meta{min-width:0;flex:1}
+.creator-name{font-weight:800;font-size:1.02rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.creator-handle{font-size:.84rem;color:var(--mute);font-weight:600}
+.creator-tagline{font-size:.82rem;color:var(--ink);font-weight:600;margin-bottom:8px}
+
+.creator-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.cat-badge{
+  display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+  background:#eef4ff;border:1px solid #cfe0fc;color:var(--blue);font-size:.77rem;font-weight:700;
+}
+.loc-badge{
+  display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);color:var(--mute);font-size:.77rem;font-weight:600;
+}
+.creator-bio{font-size:.87rem;color:var(--mute);margin-bottom:10px;white-space:pre-line;word-break:break-word}
+.creator-web{display:inline-block;font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:12px;word-break:break-all}
+.creator-web:hover{text-decoration:underline}
+
+.side-actions{display:flex;gap:8px;flex-wrap:wrap}
+.side-actions .pill-btn{flex:1;justify-content:center;font-size:.82rem;padding:7px 11px}
+
+.quick-edit{
+  margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
+}
+.quick-edit-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.quick-edit h3{font-size:.94rem;color:var(--ink)}
+.quick-edit .field{margin-bottom:10px}
+.quick-edit .input,.quick-edit .select,.quick-edit .textarea{padding:9px 11px;font-size:.88rem}
+.quick-edit .textarea{min-height:74px}
+
+.guide-list{list-style:none;padding:0;display:grid;gap:8px;margin-top:10px}
+.guide-list li{font-size:.85rem;color:var(--mute);display:flex;gap:8px;align-items:flex-start}
+.guide-dot{color:var(--blue);font-weight:800;flex:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand-row">
+      <a class="hdr-back-btn" href="/" aria-label="Back to home" title="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="brand" href="/">
+        <img src="/assets/brand-logo.svg" alt="" width="30" height="30">
+        <span>Pulse<i>Hub</i></span>
+      </a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/upload" aria-current="page">Upload</a>
+        <a href="/upload" id="navUpdateLink" hidden>Profile</a>
+      </nav>
+    </div>
+
+    <div class="nav-actions">
+      <a href="/login?redirect=/upload" rel="nofollow" class="pill-btn" id="authNavChip">Login</a>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="page-head">
+    <div>
+      <h1>Upload Photo or Video</h1>
+      <p>Publish visual posts directly to PulseHub with automatic #hashtag &amp; link extraction.</p>
+    </div>
+    <div class="quota-pill" id="quotaPill">
+      <span class="quota-dot" id="quotaDot"></span>
+      <span id="quotaText">Photos &amp; short videos (max 90s · 20MB/day total)</span>
+    </div>
+  </div>
+
+  <!-- Non-blocking guest prompt (no hard auth-guard redirect) -->
+  <div class="guest-card" id="guestBanner" hidden>
+    <div class="guest-copy">
+      <h2>Sign in to publish to the community feed</h2>
+      <p>Your account connects each photo or video to your creator profile on PulseHub.</p>
+    </div>
+    <div class="guest-acts">
+      <a href="/login?redirect=/upload" rel="nofollow" class="pill-btn is-primary">Login</a>
+      <a href="/signup?redirect=/upload" rel="nofollow" class="pill-btn">Create Account</a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- Left: Upload Composer -->
+    <section class="card" aria-label="Upload composer">
+      <div id="errBanner" class="banner err" role="alert"></div>
+      <div id="okBanner" class="banner ok" role="status"></div>
+
+      <form id="uploadForm" novalidate>
+        <input type="file" id="mediaFileInput" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,video/ogg" hidden>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a photo or video to upload">
+          <div class="dz-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <div class="dz-title">Click to choose or drag &amp; drop a photo or video</div>
+          <div class="dz-sub">Visual posts perform best with crisp framing and clear captions.</div>
+          <div class="dz-specs">
+            <span class="spec-tag">Photos: JPG, PNG, WebP, GIF (up to 15MB)</span>
+            <span class="spec-tag">Videos: MP4, WebM, MOV, OGG (max 90s · 20MB/day total)</span>
+          </div>
+        </div>
+
+        <div class="preview-box" id="previewBox" hidden>
+          <img id="previewImg" class="preview-media" alt="Selected image preview" hidden>
+          <video id="previewVideo" class="preview-media" controls playsinline hidden></video>
+          <div class="preview-bar">
+            <span id="previewMeta">Ready</span>
+            <button type="button" class="remove-btn" id="removeMediaBtn">Remove Media</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="captionInput">Title &amp; Caption *</label>
+            <span class="char-count" id="captionCount">0 / 1200</span>
+          </div>
+          <textarea id="captionInput" class="textarea" maxlength="1200" required placeholder="Write your title/caption, include #hashtags (auto-extracted!), or paste a website/GitHub link..."></textarea>
+          <div class="tags-preview" id="detectedTagsRow" hidden>
+            <span class="tags-preview-label">Auto-extracted tags:</span>
+            <div id="detectedTagsChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          </div>
+        </div>
+
+        <!-- Auto Link Preview Card (when URL appears in caption) -->
+        <div class="link-prev-card" id="linkPreviewCard" hidden>
+          <img id="lpThumb" class="link-prev-thumb" alt="Link preview" hidden>
+          <div class="link-prev-body">
+            <div class="link-prev-dom" id="lpDomain">LINK</div>
+            <div class="link-prev-title" id="lpTitle"></div>
+            <div class="link-prev-desc" id="lpDesc"></div>
+          </div>
+          <button type="button" class="link-prev-close" id="dismissLinkPreviewBtn" title="Remove link card">×</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <div class="field-head">
+              <label for="categorySelect">Category</label>
+              <button type="button" class="niche-helper" id="useProfileNicheBtn" hidden>Use profile niche</button>
+            </div>
+            <select id="categorySelect" class="select"></select>
+          </div>
+
+          <div class="field">
+            <label for="locationInput">Location (Optional)</label>
+            <div class="input-row">
+              <input type="text" id="locationInput" class="input" maxlength="80" placeholder="e.g. Noida, India / Remote">
+              <button type="button" id="detectLocBtn" class="pill-btn is-soft" title="Auto-detect your city &amp; country">📍 Detect</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="tagsInput">Extra Tags (Optional — #hashtags in caption are added automatically)</label>
+          <input type="text" id="tagsInput" class="input" maxlength="200" placeholder="e.g. #remotejobs, #tech, #hiring">
+        </div>
+
+        <div class="prog-wrap" id="progWrap">
+          <div class="prog-head">
+            <span id="progLabel">Preparing upload…</span>
+            <span id="progPct">0%</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+        </div>
+
+        <div class="submit-row">
+          <span class="submit-note" id="submitNote">Published posts appear on the public feed &amp; creator profile.</span>
+          <button type="submit" id="publishBtn" class="publish-btn">Publish Post →</button>
+        </div>
+      </form>
+
+      <div class="success-box" id="successBox" hidden>
+        <h3>Your post is live on PulseHub!</h3>
+        <p id="successMsg">It is now available on the community feed and your creator profile.</p>
+        <div class="success-acts">
+          <a href="/" id="viewPostBtn" class="pill-btn is-primary">View Live Post ↗</a>
+          <button type="button" id="copyPostBtn" class="pill-btn">Copy Post Link</button>
+          <a href="/" class="pill-btn">Browse Feed</a>
+          <button type="button" id="uploadAnotherBtn" class="pill-btn is-soft">+ Upload Another</button>
+        </div>
+      </div>
+
+      <div class="recent-tray" id="recentTray" hidden>
+        <h3>Recently Published (This Session)</h3>
+        <div class="recent-list" id="recentList"></div>
+      </div>
+    </section>
+
+    <!-- Right: Creator Identity Card & Quick Update -->
+    <aside class="card" aria-label="Creator profile panel">
+      <div id="creatorLoading" class="submit-note">Checking account status…</div>
+
+      <div id="creatorLoggedOut" hidden>
+        <h2 style="font-size:1.12rem;margin-bottom:6px;">Creator Profile</h2>
+        <p class="submit-note" style="margin-bottom:14px;">Sign in or create a free account to link uploads to your verified creator page.</p>
+        <div class="side-actions" style="margin-bottom:16px;">
+          <a href="/login?redirect=/upload" rel="nofollow" class="pill-btn is-primary">Login</a>
+          <a href="/signup?redirect=/upload" rel="nofollow" class="pill-btn">Sign up</a>
+        </div>
+        <h3 style="font-size:.92rem;color:var(--ink);margin-top:8px;">Publishing Guidelines</h3>
+        <ul class="guide-list">
+          <li><span class="guide-dot">•</span><span>Photos up to 15MB (auto-optimized to crisp JPEG/WebP).</span></li>
+          <li><span class="guide-dot">•</span><span>Short videos up to 90 seconds &amp; 20MB total per 24h (any number of videos).</span></li>
+          <li><span class="guide-dot">•</span><span>Add #hashtags or links directly in your caption — we extract them cleanly.</span></li>
+        </ul>
+      </div>
+
+      <div id="creatorSignedIn" hidden>
+        <input type="file" id="sideAvatarFileInput" accept="image/*" hidden>
+        <div class="creator-card-head">
+          <div class="avatar-drop" id="sideAvatarDrop" title="Click or drag & drop profile photo">
+            <img id="sideAvatarImg" alt="Creator avatar" hidden>
+            <span id="sideAvatarFallback">F</span>
+            <div class="avatar-drop-cap" id="sideAvatarCap">Photo</div>
+          </div>
+          <div class="creator-meta">
+            <div class="creator-name" id="sideName">Creator</div>
+            <div class="creator-handle" id="sideHandle">@creator</div>
+          </div>
+        </div>
+
+        <p class="creator-tagline" id="sideTagline" hidden></p>
+
+        <div class="creator-badges">
+          <span class="cat-badge" id="sideCategory">General</span>
+          <span class="loc-badge" id="sideLocation" hidden></span>
+        </div>
+
+        <p class="creator-bio" id="sideBio">Add a short bio so visitors and search engines understand what you share.</p>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="creator-web" id="sideWebsite" hidden></a>
+
+        <div class="side-actions">
+          <a href="/" id="sideProfileLink" class="pill-btn">Live Profile ↗</a>
+          <button type="button" id="toggleQuickEditBtn" class="pill-btn is-soft">Quick Edit</button>
+          <button type="button" class="pill-btn" onclick="document.getElementById('toggleQuickEditBtn') && document.getElementById('toggleQuickEditBtn').click()">Edit Here</button>
+        </div>
+
+        <form class="quick-edit" id="quickEditForm" hidden novalidate>
+          <div class="quick-edit-head">
+            <h3>Quick Update Profile</h3>
+            <label class="pill-btn is-soft" style="cursor:pointer;padding:4px 10px;font-size:.76rem;">
+              <span id="qePhotoLabel">📷 Change Photo</span>
+              <input type="file" id="qePhotoInput" accept="image/*" hidden>
+            </label>
+          </div>
+          <div id="qeErr" class="banner err" role="alert"></div>
+          <div id="qeOk" class="banner ok" role="status"></div>
+
+          <div class="field">
+            <label for="qeName">Display Name *</label>
+            <input type="text" id="qeName" class="input" required>
+          </div>
+          <div class="field">
+            <label for="qeTagline">Tagline / Specialty</label>
+            <input type="text" id="qeTagline" class="input" maxlength="120" placeholder="Short headline under your name">
+          </div>
+          <div class="field">
+            <label for="qeCategory">Category</label>
+            <select id="qeCategory" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="qeBio">Bio</label>
+            <textarea id="qeBio" class="textarea" maxlength="500" placeholder="What do you publish on PulseHub?"></textarea>
+          </div>
+          <div class="field">
+            <label for="qeLocation">Location</label>
+            <div class="input-row">
+              <input type="text" id="qeLocation" class="input" placeholder="City, Country">
+              <button type="button" id="qeDetectLocBtn" class="pill-btn is-soft" style="padding:7px 10px;font-size:.76rem;">📍</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="qeWebsite">Website</label>
+            <input type="url" id="qeWebsite" class="input" placeholder="https://...">
+          </div>
+          <button type="submit" id="qeSaveBtn" class="pill-btn is-primary" style="width:100%;justify-content:center;padding:10px 14px;">Save Profile</button>
+        </form>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span>© 2026 PulseHub</span>
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/guidelines">Guidelines</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var params = new URLSearchParams(window.location.search);
+  var queryApi = (params.get("api") || "").trim();
+  var API_BASE = (queryApi || (params.get("local") === "1" ? "http://localhost:4001" : ((window.__SITE_CONFIG__ && window.__SITE_CONFIG__.apiBase) || "http://localhost:4001"))).replace(/\/+$/, "");
+
+  var CATEGORIES = [
+    "General", "Entertainment", "Technology", "AI & Automation", "Coding & Dev",
+    "Startups & Business", "Finance & Investing", "Stock Market", "Crypto & Web3",
+    "Education & Career", "Job Updates", "Trending News", "Viral News",
+    "News & Current Affairs", "Cricket", "Sports", "Cinema & Movies", "Movie News",
+    "TV Shows", "Reality Shows", "Celebrity News", "Written Updates",
+    "Comedy & Memes", "Gaming & Esports", "Music & Audio", "Lifestyle & Travel",
+    "Food & Cooking", "Health & Fitness", "Science & Space", "Automobiles & EV",
+    "Fashion & Beauty", "Photography & Art", "Books & Writing", "History & Facts",
+    "Spirituality & Culture", "Astrology", "Real Estate"
+  ];
+
+  var MAX_IMAGE_BYTES = 15 * 1024 * 1024;
+  var MAX_VIDEO_BYTES = 20 * 1024 * 1024;
+  var MAX_DAILY_VIDEO_BYTES = 20 * 1024 * 1024;
+  var MAX_VIDEO_SECONDS = 90;
+
+  var errBanner = document.getElementById("errBanner");
+  var okBanner = document.getElementById("okBanner");
+  var guestBanner = document.getElementById("guestBanner");
+  var authNavChip = document.getElementById("authNavChip");
+  var navUpdateLink = document.getElementById("navUpdateLink");
+  var quotaDot = document.getElementById("quotaDot");
+  var quotaText = document.getElementById("quotaText");
+
+  var uploadForm = document.getElementById("uploadForm");
+  var dropzone = document.getElementById("dropzone");
+  var mediaFileInput = document.getElementById("mediaFileInput");
+  var previewBox = document.getElementById("previewBox");
+  var previewImg = document.getElementById("previewImg");
+  var previewVideo = document.getElementById("previewVideo");
+  var previewMeta = document.getElementById("previewMeta");
+  var removeMediaBtn = document.getElementById("removeMediaBtn");
+
+  var captionInput = document.getElementById("captionInput");
+  var captionCount = document.getElementById("captionCount");
+  var detectedTagsRow = document.getElementById("detectedTagsRow");
+  var detectedTagsChips = document.getElementById("detectedTagsChips");
+  var linkPreviewCard = document.getElementById("linkPreviewCard");
+  var lpThumb = document.getElementById("lpThumb");
+  var lpDomain = document.getElementById("lpDomain");
+  var lpTitle = document.getElementById("lpTitle");
+  var lpDesc = document.getElementById("lpDesc");
+  var dismissLinkPreviewBtn = document.getElementById("dismissLinkPreviewBtn");
+
+  var categorySelect = document.getElementById("categorySelect");
+  var useProfileNicheBtn = document.getElementById("useProfileNicheBtn");
+  var locationInput = document.getElementById("locationInput");
+  var detectLocBtn = document.getElementById("detectLocBtn");
+  var tagsInput = document.getElementById("tagsInput");
+
+  var progWrap = document.getElementById("progWrap");
+  var progLabel = document.getElementById("progLabel");
+  var progPct = document.getElementById("progPct");
+  var progFill = document.getElementById("progFill");
+  var publishBtn = document.getElementById("publishBtn");
+  var submitNote = document.getElementById("submitNote");
+
+  var successBox = document.getElementById("successBox");
+  var successMsg = document.getElementById("successMsg");
+  var viewPostBtn = document.getElementById("viewPostBtn");
+  var copyPostBtn = document.getElementById("copyPostBtn");
+  var uploadAnotherBtn = document.getElementById("uploadAnotherBtn");
+  var recentTray = document.getElementById("recentTray");
+  var recentList = document.getElementById("recentList");
+
+  // Sidebar elements
+  var creatorLoading = document.getElementById("creatorLoading");
+  var creatorLoggedOut = document.getElementById("creatorLoggedOut");
+  var creatorSignedIn = document.getElementById("creatorSignedIn");
+  var sideAvatarFileInput = document.getElementById("sideAvatarFileInput");
+  var sideAvatarDrop = document.getElementById("sideAvatarDrop");
+  var sideAvatarCap = document.getElementById("sideAvatarCap");
+  var sideAvatarImg = document.getElementById("sideAvatarImg");
+  var sideAvatarFallback = document.getElementById("sideAvatarFallback");
+  var sideName = document.getElementById("sideName");
+  var sideHandle = document.getElementById("sideHandle");
+  var sideTagline = document.getElementById("sideTagline");
+  var sideCategory = document.getElementById("sideCategory");
+  var sideLocation = document.getElementById("sideLocation");
+  var sideBio = document.getElementById("sideBio");
+  var sideWebsite = document.getElementById("sideWebsite");
+  var sideProfileLink = document.getElementById("sideProfileLink");
+  var toggleQuickEditBtn = document.getElementById("toggleQuickEditBtn");
+  var quickEditForm = document.getElementById("quickEditForm");
+  var qePhotoLabel = document.getElementById("qePhotoLabel");
+  var qePhotoInput = document.getElementById("qePhotoInput");
+  var qeErr = document.getElementById("qeErr");
+  var qeOk = document.getElementById("qeOk");
+  var qeName = document.getElementById("qeName");
+  var qeTagline = document.getElementById("qeTagline");
+  var qeCategory = document.getElementById("qeCategory");
+  var qeBio = document.getElementById("qeBio");
+  var qeLocation = document.getElementById("qeLocation");
+  var qeDetectLocBtn = document.getElementById("qeDetectLocBtn");
+  var qeWebsite = document.getElementById("qeWebsite");
+  var qeSaveBtn = document.getElementById("qeSaveBtn");
+
+  function fillCategorySelect(selectEl) {
+    selectEl.innerHTML = "";
+    CATEGORIES.forEach(function (cat) {
+      var opt = document.createElement("option");
+      opt.value = cat;
+      opt.textContent = cat;
+      selectEl.appendChild(opt);
+    });
+  }
+  fillCategorySelect(categorySelect);
+  fillCategorySelect(qeCategory);
+
+  var currentToken = "";
+  var currentUser = null;
+  var dailyVideoStatus = null;
+  var selectedMedia = null;
+  var lastPublishedUrl = "";
+  var isUploading = false;
+  var activeLinkPreview = null;
+  var dismissedLinkUrl = "";
+  var linkDebounce = null;
+  var recentPublished = [];
+  var qePendingAvatarUrl = "";
+
+  function decodeJwt(tok) {
+    try {
+      var parts = tok.split(".");
+      if (parts.length !== 3) return null;
+      var payload = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+      return JSON.parse(atob(payload));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function showErr(msg) {
+    errBanner.textContent = msg;
+    errBanner.classList.add("show");
+    okBanner.classList.remove("show");
+  }
+
+  function showOk(msg) {
+    okBanner.textContent = msg;
+    okBanner.classList.add("show");
+    errBanner.classList.remove("show");
+  }
+
+  function clearBanners() {
+    errBanner.classList.remove("show");
+    okBanner.classList.remove("show");
+  }
+
+  function setProgress(pct, label) {
+    progWrap.classList.add("show");
+    var clamped = Math.max(0, Math.min(100, Math.round(pct)));
+    progFill.style.width = clamped + "%";
+    progPct.textContent = clamped + "%";
+    if (label) progLabel.textContent = label;
+  }
+
+  function resetProgress() {
+    progWrap.classList.remove("show");
+    progFill.style.width = "0%";
+    progPct.textContent = "0%";
+  }
+
+  function formatBytes(bytes) {
+    if (!bytes) return "0 B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+  }
+
+  function renderProfileSidebar(user) {
+    currentUser = user;
+    creatorLoading.hidden = true;
+    creatorLoggedOut.hidden = true;
+    creatorSignedIn.hidden = false;
+    guestBanner.hidden = true;
+    navUpdateLink.hidden = false;
+
+    var uname = user.username || "creator";
+    var dname = user.name || uname;
+    var pic = user.profilePicture || user.profilePic || user.avatar || "";
+    if (pic && pic !== "/Fondpeace.jpg") {
+      sideAvatarImg.src = pic;
+      sideAvatarImg.hidden = false;
+      sideAvatarFallback.hidden = true;
+      qePendingAvatarUrl = pic;
+    } else {
+      sideAvatarImg.hidden = true;
+      sideAvatarFallback.hidden = false;
+      sideAvatarFallback.textContent = dname.slice(0, 1).toUpperCase();
+    }
+
+    sideName.textContent = dname;
+    sideHandle.textContent = "@" + uname;
+    sideProfileLink.href = "/profile/" + encodeURIComponent(uname);
+
+    authNavChip.textContent = "@" + uname;
+    authNavChip.href = "/profile/" + encodeURIComponent(uname);
+
+    var tagl = (user.tagline || "").trim();
+    if (tagl) {
+      sideTagline.textContent = tagl;
+      sideTagline.hidden = false;
+    } else {
+      sideTagline.hidden = true;
+    }
+
+    var cat = user.category || "General";
+    sideCategory.textContent = cat;
+
+    var loc = (user.location || user.city || "").trim();
+    if (loc) {
+      sideLocation.textContent = loc;
+      sideLocation.hidden = false;
+      if (!locationInput.value.trim()) locationInput.value = loc;
+    } else {
+      sideLocation.hidden = true;
+    }
+
+    var bio = (user.bio && user.bio !== "Add About You") ? user.bio.trim() : "";
+    sideBio.textContent = bio || "Add a short bio so visitors and search engines understand what you share.";
+
+    var web = (user.website || "").trim();
+    if (web && /^https?:\/\//i.test(web)) {
+      sideWebsite.href = web;
+      sideWebsite.textContent = web.replace(/^https?:\/\//i, "");
+      sideWebsite.hidden = false;
+    } else {
+      sideWebsite.hidden = true;
+    }
+
+    if (!CATEGORIES.includes(cat)) {
+      [categorySelect, qeCategory].forEach(function (sel) {
+        var opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        sel.appendChild(opt);
+      });
+    }
+    categorySelect.value = cat;
+    useProfileNicheBtn.textContent = "Use " + cat;
+    useProfileNicheBtn.hidden = false;
+
+    qeName.value = dname;
+    qeTagline.value = tagl;
+    qeCategory.value = cat;
+    qeBio.value = bio;
+    qeLocation.value = loc;
+    qeWebsite.value = web;
+  }
+
+  function showGuestState() {
+    creatorLoading.hidden = true;
+    creatorSignedIn.hidden = true;
+    creatorLoggedOut.hidden = false;
+    guestBanner.hidden = false;
+    navUpdateLink.hidden = true;
+    publishBtn.textContent = "Login to Publish →";
+    submitNote.textContent = "Sign in or create a free account to share photos and short videos.";
+  }
+
+  function formatMBShort(bytes) {
+    var val = Math.max(0, Number(bytes) || 0) / (1024 * 1024);
+    if (val >= 10) return val.toFixed(1).replace(/\.0$/, "");
+    return val.toFixed(2).replace(/\.?0+$/, "");
+  }
+
+  function refreshDailyStatus() {
+    if (!currentToken) return;
+    fetch(API_BASE + "/demo/video-daily-status", {
+      headers: { "x-auth-token": currentToken, "Authorization": "Bearer " + currentToken }
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (q) {
+        if (!q) return;
+        dailyVideoStatus = q;
+        if (typeof q.remainingBytes === "number" || q.mode === "size") {
+          var maxBytes = typeof q.maxDailyBytes === "number" ? q.maxDailyBytes : MAX_DAILY_VIDEO_BYTES;
+          var usedBytes = typeof q.usedBytesToday === "number" ? q.usedBytesToday : Math.max(0, maxBytes - (q.remainingBytes || 0));
+          var remBytes = typeof q.remainingBytes === "number" ? q.remainingBytes : Math.max(0, maxBytes - usedBytes);
+          var maxMBLabel = q.maxDailyMB || Math.round(maxBytes / (1024 * 1024));
+          quotaText.textContent = remBytes > 0
+            ? (formatMBShort(remBytes) + " MB / " + maxMBLabel + " MB video left today · Photos open")
+            : ("0 MB / " + maxMBLabel + " MB video left today · Photos open");
+          if (remBytes <= 0 || q.allowed === false) quotaDot.classList.add("warn");
+          else quotaDot.classList.remove("warn");
+        } else if (typeof q.remaining === "number") {
+          var maxD = q.maxDaily || 2;
+          quotaText.textContent = q.remaining > 0
+            ? (q.remaining + "/" + maxD + " short videos left today · Photos open")
+            : ("0/" + maxD + " daily video slots left · Photos open");
+          if (q.remaining === 0) quotaDot.classList.add("warn");
+          else quotaDot.classList.remove("warn");
+        }
+      })
+      .catch(function () {});
+  }
+
+  function initAuthAndQuota() {
+    var tok = "";
+    try { tok = localStorage.getItem("token") || ""; } catch (_) {}
+    var decoded = tok ? decodeJwt(tok) : null;
+    if (!tok || !decoded || (decoded.exp && decoded.exp * 1000 < Date.now())) {
+      if (decoded && decoded.exp && decoded.exp * 1000 < Date.now()) {
+        try { localStorage.removeItem("token"); } catch (_) {}
+      }
+      currentToken = "";
+      showGuestState();
+      return;
+    }
+
+    currentToken = tok;
+    publishBtn.textContent = "Publish Post →";
+
+    try {
+      var cached = JSON.parse(localStorage.getItem("user") || "null");
+      if (cached && cached.username) renderProfileSidebar(cached);
+    } catch (_) {}
+
+    fetch(API_BASE + "/user/me", {
+      headers: { "x-auth-token": tok, "Authorization": "Bearer " + tok }
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.success && data.user) {
+          renderProfileSidebar(data.user);
+          try { localStorage.setItem("user", JSON.stringify(data.user)); } catch (_) {}
+        }
+      })
+      .catch(function () {});
+
+    refreshDailyStatus();
+  }
+
+  initAuthAndQuota();
+
+  useProfileNicheBtn.addEventListener("click", function () {
+    if (currentUser && currentUser.category) {
+      categorySelect.value = currentUser.category;
+    }
+  });
+
+  // Auto-detect geolocation helper
+  function detectLocationInto(targetInput, btnEl, onFeedback) {
+    if (!navigator.geolocation) {
+      return onFeedback("Geolocation is not supported by your browser.", true);
+    }
+    var origText = btnEl.textContent;
+    btnEl.disabled = true;
+    btnEl.textContent = "…";
+    navigator.geolocation.getCurrentPosition(
+      async function (pos) {
+        try {
+          var r = await fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat=" + pos.coords.latitude + "&lon=" + pos.coords.longitude);
+          var d = await r.json().catch(function () { return {}; });
+          var a = d.address || {};
+          var city = a.city || a.town || a.state_district || a.state || "";
+          var country = a.country || "";
+          var locStr = city && country ? (city + ", " + country) : (city || country || "India");
+          targetInput.value = locStr;
+          onFeedback("Location detected: " + locStr, false);
+        } catch (_) {
+          targetInput.value = "India";
+        } finally {
+          btnEl.disabled = false;
+          btnEl.textContent = origText;
+        }
+      },
+      function () {
+        btnEl.disabled = false;
+        btnEl.textContent = origText;
+        onFeedback("Please allow location access to auto-detect.", true);
+      },
+      { timeout: 8000 }
+    );
+  }
+
+  detectLocBtn.addEventListener("click", function () {
+    detectLocationInto(locationInput, detectLocBtn, function (msg, isErr) {
+      if (isErr) showErr(msg);
+      else showOk(msg);
+    });
+  });
+
+  qeDetectLocBtn.addEventListener("click", function () {
+    detectLocationInto(qeLocation, qeDetectLocBtn, function (msg, isErr) {
+      if (isErr) {
+        qeErr.textContent = msg;
+        qeErr.classList.add("show");
+      } else {
+        qeOk.textContent = msg;
+        qeOk.classList.add("show");
+      }
+    });
+  });
+
+  // Live #hashtag extraction + auto URL link preview in caption
+  function renderDetectedHashtags(text) {
+    var matches = String(text || "").match(/#[A-Za-z0-9_]+/g) || [];
+    var seen = {};
+    var unique = [];
+    matches.forEach(function (raw) {
+      var k = raw.toLowerCase();
+      if (!seen[k]) {
+        seen[k] = true;
+        unique.push(raw);
+      }
+    });
+    detectedTagsChips.innerHTML = "";
+    if (!unique.length) {
+      detectedTagsRow.hidden = true;
+      return;
+    }
+    detectedTagsRow.hidden = false;
+    unique.slice(0, 12).forEach(function (tag) {
+      var sp = document.createElement("span");
+      sp.className = "tag-chip";
+      sp.textContent = tag;
+      detectedTagsChips.appendChild(sp);
+    });
+  }
+
+  function renderLinkPreview(preview) {
+    activeLinkPreview = preview || null;
+    if (!preview) {
+      linkPreviewCard.hidden = true;
+      return;
+    }
+    lpDomain.textContent = (preview.domain || preview.siteName || "LINK").toUpperCase();
+    lpTitle.textContent = preview.title || preview.url;
+    lpDesc.textContent = preview.description || preview.url;
+    if (preview.image) {
+      lpThumb.src = preview.image;
+      lpThumb.hidden = false;
+    } else {
+      lpThumb.hidden = true;
+    }
+    linkPreviewCard.hidden = false;
+  }
+
+  function buildFallbackLinkPreview(rawUrl) {
+    try {
+      var u = new URL(rawUrl);
+      var host = u.hostname.replace(/^www\./i, "");
+      return {
+        url: rawUrl,
+        title: u.pathname && u.pathname !== "/" ? (host + u.pathname) : host,
+        description: "Open link on " + host,
+        domain: host,
+        siteName: host,
+        image: ""
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function checkCaptionLinkPreview(text) {
+    var m = String(text || "").match(/https?:\/\/[^\s"'<>]+/i);
+    if (!m) {
+      if (activeLinkPreview) renderLinkPreview(null);
+      return;
+    }
+    var foundUrl = m[0].replace(/[),;.]+$/, "");
+    if (foundUrl === dismissedLinkUrl) return;
+    if (activeLinkPreview && activeLinkPreview.url === foundUrl) return;
+
+    if (linkDebounce) clearTimeout(linkDebounce);
+    linkDebounce = setTimeout(function () {
+      fetch(API_BASE + "/post/preview/link?url=" + encodeURIComponent(foundUrl))
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data && data.success && data.preview) {
+            renderLinkPreview(data.preview);
+          } else {
+            renderLinkPreview(buildFallbackLinkPreview(foundUrl));
+          }
+        })
+        .catch(function () {
+          renderLinkPreview(buildFallbackLinkPreview(foundUrl));
+        });
+    }, 500);
+  }
+
+  captionInput.addEventListener("input", function () {
+    captionCount.textContent = captionInput.value.length + " / 1200";
+    renderDetectedHashtags(captionInput.value);
+    checkCaptionLinkPreview(captionInput.value);
+  });
+
+  dismissLinkPreviewBtn.addEventListener("click", function () {
+    if (activeLinkPreview && activeLinkPreview.url) {
+      dismissedLinkUrl = activeLinkPreview.url;
+    }
+    renderLinkPreview(null);
+  });
+
+  // Inline Quick Edit + Sidebar Avatar Drag & Drop
+  toggleQuickEditBtn.addEventListener("click", function () {
+    quickEditForm.hidden = !quickEditForm.hidden;
+    qeErr.classList.remove("show");
+    qeOk.classList.remove("show");
+    toggleQuickEditBtn.textContent = quickEditForm.hidden ? "Quick Edit" : "Close Edit";
+  });
+
+  async function uploadQuickAvatarFile(file) {
+    if (!currentToken) return;
+    if (!file || !file.type || file.type.indexOf("image/") !== 0) {
+      qeErr.textContent = "Please choose a valid image file (PNG, JPG, WebP).";
+      qeErr.classList.add("show");
+      return;
+    }
+    qeErr.classList.remove("show");
+    sideAvatarCap.textContent = "…";
+    qePhotoLabel.textContent = "Uploading…";
+
+    try {
+      var compressed = await compressImage(file, 800);
+      var presRes = await fetch(API_BASE + "/demo/presign-image", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-auth-token": currentToken,
+          "Authorization": "Bearer " + currentToken
+        },
+        body: JSON.stringify({
+          filename: compressed.name || ("avatar-" + Date.now() + ".jpg"),
+          contentType: compressed.type || "image/jpeg",
+          fileSize: compressed.size
+        })
+      });
+      var urlData = await presRes.json().catch(function () { return {}; });
+      if (!presRes.ok || !urlData.url) {
+        throw new Error(urlData.error || urlData.message || "Avatar upload failed");
+      }
+
+      var putOk = false;
+      var isLocalHost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+      if (!isLocalHost) {
+        try {
+          var putRes = await fetch(urlData.url, {
+            method: "PUT",
+            headers: { "Content-Type": compressed.type || "image/jpeg" },
+            body: compressed
+          });
+          if (!putRes.ok) throw new Error("Cloud storage upload failed");
+          putOk = true;
+        } catch (_) {}
+      }
+      if (!putOk) {
+        var proxyRes = await fetch("/api/r2-proxy", {
+          method: "PUT",
+          headers: {
+            "Content-Type": compressed.type || "image/jpeg",
+            "x-r2-signed-url": urlData.url
+          },
+          body: compressed
+        });
+        if (!proxyRes.ok) throw new Error("Cloud storage upload failed (" + proxyRes.status + ")");
+      }
+
+      qePendingAvatarUrl = urlData.publicUrl;
+      sideAvatarImg.src = urlData.publicUrl;
+      sideAvatarImg.hidden = false;
+      sideAvatarFallback.hidden = true;
+      quickEditForm.hidden = false;
+      toggleQuickEditBtn.textContent = "Close Edit";
+      qeOk.textContent = "Photo uploaded — click Save Profile to apply!";
+      qeOk.classList.add("show");
+    } catch (err) {
+      qeErr.textContent = err.message || "Avatar upload failed.";
+      qeErr.classList.add("show");
+    } finally {
+      sideAvatarCap.textContent = "Photo";
+      qePhotoLabel.textContent = "📷 Change Photo";
+    }
+  }
+
+  sideAvatarDrop.addEventListener("click", function () { sideAvatarFileInput.click(); });
+  sideAvatarDrop.addEventListener("dragover", function (e) {
+    e.preventDefault();
+    sideAvatarDrop.classList.add("dragover");
+  });
+  sideAvatarDrop.addEventListener("dragleave", function () {
+    sideAvatarDrop.classList.remove("dragover");
+  });
+  sideAvatarDrop.addEventListener("drop", function (e) {
+    e.preventDefault();
+    sideAvatarDrop.classList.remove("dragover");
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+      uploadQuickAvatarFile(e.dataTransfer.files[0]);
+    }
+  });
+  sideAvatarFileInput.addEventListener("change", function () {
+    if (sideAvatarFileInput.files && sideAvatarFileInput.files[0]) {
+      uploadQuickAvatarFile(sideAvatarFileInput.files[0]);
+    }
+    sideAvatarFileInput.value = "";
+  });
+  qePhotoInput.addEventListener("change", function () {
+    if (qePhotoInput.files && qePhotoInput.files[0]) {
+      uploadQuickAvatarFile(qePhotoInput.files[0]);
+    }
+    qePhotoInput.value = "";
+  });
+
+  quickEditForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    qeErr.classList.remove("show");
+    qeOk.classList.remove("show");
+    if (!currentToken) return;
+
+    var cleanName = qeName.value.trim();
+    if (!cleanName) {
+      qeErr.textContent = "Display name cannot be empty.";
+      qeErr.classList.add("show");
+      return;
+    }
+
+    qeSaveBtn.disabled = true;
+    qeSaveBtn.textContent = "Saving…";
+    try {
+      var res = await fetch(API_BASE + "/user/profile/update", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "x-auth-token": currentToken,
+          "Authorization": "Bearer " + currentToken
+        },
+        body: JSON.stringify({
+          name: cleanName,
+          username: (currentUser && currentUser.username) || "",
+          tagline: qeTagline.value.trim(),
+          category: qeCategory.value || "General",
+          bio: qeBio.value.trim(),
+          location: qeLocation.value.trim(),
+          website: qeWebsite.value.trim(),
+          profilePicture: qePendingAvatarUrl || (currentUser && currentUser.profilePicture) || ""
+        })
+      });
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok) throw new Error(data.message || data.error || "Update failed");
+
+      if (data.token) {
+        currentToken = data.token;
+        try { localStorage.setItem("token", data.token); } catch (_) {}
+      }
+      if (data.user) {
+        try { localStorage.setItem("user", JSON.stringify(data.user)); } catch (_) {}
+        renderProfileSidebar(data.user);
+      }
+      qeOk.textContent = "Profile updated!";
+      qeOk.classList.add("show");
+    } catch (err) {
+      qeErr.textContent = err.message || "Could not update profile.";
+      qeErr.classList.add("show");
+    } finally {
+      qeSaveBtn.disabled = false;
+      qeSaveBtn.textContent = "Save Profile";
+    }
+  });
+
+  // Media clearing
+  function clearSelectedMedia() {
+    if (selectedMedia && selectedMedia.previewUrl) {
+      URL.revokeObjectURL(selectedMedia.previewUrl);
+    }
+    selectedMedia = null;
+    mediaFileInput.value = "";
+    previewImg.hidden = true;
+    previewImg.removeAttribute("src");
+    previewVideo.hidden = true;
+    previewVideo.removeAttribute("src");
+    previewBox.hidden = true;
+    dropzone.hidden = false;
+  }
+
+  removeMediaBtn.addEventListener("click", function () {
+    clearSelectedMedia();
+    clearBanners();
+  });
+
+  function readVideoMeta(file, objectUrl) {
+    return new Promise(function (resolve, reject) {
+      var v = document.createElement("video");
+      v.preload = "metadata";
+      v.muted = true;
+      v.playsInline = true;
+      v.onloadedmetadata = function () {
+        var dur = Math.round(v.duration || 0);
+        var w = v.videoWidth || 0;
+        var h = v.videoHeight || 0;
+        if (dur > MAX_VIDEO_SECONDS) {
+          return reject(new Error("Video is " + dur + "s long. Maximum allowed length is " + MAX_VIDEO_SECONDS + " seconds."));
+        }
+        resolve({
+          duration: dur,
+          resolution: (w && h) ? (w + "x" + h) : "unknown"
+        });
+      };
+      v.onerror = function () {
+        reject(new Error("Could not read this video file. Please try MP4, WebM, MOV, or OGG."));
+      };
+      v.src = objectUrl;
+    });
+  }
+
+  async function handlePickedFile(file) {
+    if (!file) return;
+    clearBanners();
+    successBox.hidden = true;
+
+    var type = (file.type || "").toLowerCase();
+    var isImg = type.indexOf("image/") === 0;
+    var isVid = type.indexOf("video/") === 0 || /\.(mp4|webm|mov|ogg|ogv)$/i.test(file.name || "");
+
+    if (!isImg && !isVid) {
+      showErr("Unsupported file type. Please choose a JPG, PNG, WebP, GIF photo or MP4, WebM, MOV, OGG video.");
+      return;
+    }
+
+    if (isVid && (!type || ["video/mp4", "video/webm", "video/ogg", "video/quicktime"].indexOf(type) === -1)) {
+      var fname = (file.name || "").toLowerCase();
+      if (/\.mov$/i.test(fname)) type = "video/quicktime";
+      else if (/\.webm$/i.test(fname)) type = "video/webm";
+      else if (/\.(ogg|ogv)$/i.test(fname)) type = "video/ogg";
+      else if (/\.mp4$/i.test(fname)) type = "video/mp4";
+      else {
+        showErr("Unsupported video format. Allowed formats: MP4, WebM, MOV, OGG.");
+        return;
+      }
+    }
+
+    if (isVid && dailyVideoStatus) {
+      var isSizeMode = dailyVideoStatus.mode === "size" || typeof dailyVideoStatus.remainingBytes === "number";
+      if (isSizeMode) {
+        var maxBytes = typeof dailyVideoStatus.maxDailyBytes === "number" ? dailyVideoStatus.maxDailyBytes : MAX_DAILY_VIDEO_BYTES;
+        var usedBytes = typeof dailyVideoStatus.usedBytesToday === "number" ? dailyVideoStatus.usedBytesToday : 0;
+        var remBytes = typeof dailyVideoStatus.remainingBytes === "number" ? dailyVideoStatus.remainingBytes : Math.max(0, maxBytes - usedBytes);
+        var maxMB = dailyVideoStatus.maxDailyMB || Math.round(maxBytes / (1024 * 1024));
+        if (remBytes <= 0 || dailyVideoStatus.allowed === false) {
+          mediaFileInput.value = "";
+          showErr("Daily video limit reached (" + formatMBShort(usedBytes) + " MB / " + maxMB + " MB used in 24h). You can still upload photos today!");
+          return;
+        }
+        if (file.size > remBytes) {
+          mediaFileInput.value = "";
+          showErr("This video is " + formatMBShort(file.size) + " MB, but you only have " + formatMBShort(remBytes) + " MB left in your " + maxMB + " MB daily video limit (" + formatMBShort(usedBytes) + " MB used in 24h).");
+          return;
+        }
+      } else if (dailyVideoStatus.allowed === false) {
+        mediaFileInput.value = "";
+        showErr("Daily video limit reached. You can still upload photos today!");
+        return;
+      }
+    }
+
+    if (isImg) {
+      if (file.size > MAX_IMAGE_BYTES) {
+        showErr("Photo is " + formatBytes(file.size) + ". Max allowed size is 15MB.");
+        return;
+      }
+      var imgUrl = URL.createObjectURL(file);
+      selectedMedia = { kind: "image", file: file, previewUrl: imgUrl, duration: 0, width: 0, height: 0, resolution: "" };
+      var dimProbe = new Image();
+      dimProbe.onload = function () {
+        if (selectedMedia && selectedMedia.previewUrl === imgUrl) {
+          selectedMedia.width = dimProbe.naturalWidth || 0;
+          selectedMedia.height = dimProbe.naturalHeight || 0;
+          if (selectedMedia.width && selectedMedia.height) {
+            selectedMedia.resolution = selectedMedia.width + "x" + selectedMedia.height;
+          }
+        }
+      };
+      dimProbe.src = imgUrl;
+      previewImg.src = imgUrl;
+      previewImg.hidden = false;
+      previewVideo.hidden = true;
+      previewMeta.textContent = "Photo · " + file.name + " (" + formatBytes(file.size) + ")";
+      dropzone.hidden = true;
+      previewBox.hidden = false;
+      return;
+    }
+
+    if (file.size > MAX_VIDEO_BYTES) {
+      showErr("Video is " + formatBytes(file.size) + ". Maximum allowed video size is 20MB per 24 hours.");
+      return;
+    }
+
+    var vidUrl = URL.createObjectURL(file);
+    try {
+      var meta = await readVideoMeta(file, vidUrl);
+      var wh = String(meta.resolution || "").split("x");
+      selectedMedia = {
+        kind: "video",
+        file: file,
+        mimeType: type,
+        previewUrl: vidUrl,
+        duration: meta.duration,
+        width: Number(wh[0]) || 0,
+        height: Number(wh[1]) || 0,
+        resolution: meta.resolution
+      };
+      previewVideo.src = vidUrl;
+      previewVideo.hidden = false;
+      previewImg.hidden = true;
+      previewMeta.textContent = "Video · " + meta.duration + "s · " + formatBytes(file.size) +
+        (meta.resolution !== "unknown" ? (" · " + meta.resolution) : "");
+      dropzone.hidden = true;
+      previewBox.hidden = false;
+    } catch (err) {
+      URL.revokeObjectURL(vidUrl);
+      showErr(err.message || "Invalid video file.");
+    }
+  }
+
+  dropzone.addEventListener("click", function () { mediaFileInput.click(); });
+  dropzone.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      mediaFileInput.click();
+    }
+  });
+  dropzone.addEventListener("dragover", function (e) {
+    e.preventDefault();
+    dropzone.classList.add("dragover");
+  });
+  dropzone.addEventListener("dragleave", function () {
+    dropzone.classList.remove("dragover");
+  });
+  dropzone.addEventListener("drop", function (e) {
+    e.preventDefault();
+    dropzone.classList.remove("dragover");
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+      handlePickedFile(e.dataTransfer.files[0]);
+    }
+  });
+  mediaFileInput.addEventListener("change", function () {
+    if (mediaFileInput.files && mediaFileInput.files[0]) {
+      handlePickedFile(mediaFileInput.files[0]);
+    }
+  });
+
+  function compressImage(file, maxW) {
+    return new Promise(function (resolve) {
+      if (!file || !file.type || file.type === "image/gif" || file.type === "image/svg+xml" || file.type.indexOf("image/") !== 0) {
+        return resolve(file);
+      }
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var w = img.width, h = img.height;
+        if (w > maxW) {
+          h = Math.round((h * maxW) / w);
+          w = maxW;
+        }
+        var c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        c.toBlob(function (blob) {
+          if (!blob || blob.size >= file.size) return resolve(file);
+          resolve(new File([blob], (file.name || "photo").replace(/\.[^/.]+$/, ".jpg"), { type: "image/jpeg" }));
+        }, "image/jpeg", 0.86);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+      img.src = url;
+    });
+  }
+
+  function extractVideoThumbnail(file, durationSec) {
+    return new Promise(function (resolve) {
+      var v = document.createElement("video");
+      var url = URL.createObjectURL(file);
+      v.preload = "auto";
+      v.muted = true;
+      v.playsInline = true;
+
+      var settled = false;
+      function fallbackThumb() {
+        if (settled) return;
+        settled = true;
+        URL.revokeObjectURL(url);
+        var c = document.createElement("canvas");
+        c.width = 720;
+        c.height = 405;
+        var ctx = c.getContext("2d");
+        ctx.fillStyle = "#0d2038";
+        ctx.fillRect(0, 0, c.width, c.height);
+        c.toBlob(function (b) { resolve(b || new Blob([], { type: "image/jpeg" })); }, "image/jpeg", 0.82);
+      }
+
+      var timer = setTimeout(fallbackThumb, 5000);
+      v.onloadeddata = function () {
+        var seekTo = durationSec > 1 ? Math.min(0.8, durationSec * 0.25) : 0.1;
+        try { v.currentTime = seekTo; } catch (_) { clearTimeout(timer); fallbackThumb(); }
+      };
+      v.onseeked = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try {
+          var vw = v.videoWidth || 720;
+          var vh = v.videoHeight || 1280;
+          var maxW = 960;
+          if (vw > maxW) {
+            vh = Math.round((vh * maxW) / vw);
+            vw = maxW;
+          }
+          var c = document.createElement("canvas");
+          c.width = vw;
+          c.height = vh;
+          c.getContext("2d").drawImage(v, 0, 0, vw, vh);
+          URL.revokeObjectURL(url);
+          c.toBlob(function (blob) {
+            resolve(blob || new Blob([], { type: "image/jpeg" }));
+          }, "image/jpeg", 0.84);
+        } catch (_) {
+          fallbackThumb();
+        }
+      };
+      v.onerror = function () { clearTimeout(timer); fallbackThumb(); };
+      v.src = url;
+    });
+  }
+
+  function sendXhrPut(url, body, headersObj, onProgress) {
+    return new Promise(function (resolve, reject) {
+      var xhr = new XMLHttpRequest();
+      xhr.open("PUT", url, true);
+      Object.keys(headersObj || {}).forEach(function (k) {
+        if (headersObj[k]) xhr.setRequestHeader(k, headersObj[k]);
+      });
+      xhr.upload.onprogress = function (ev) {
+        if (ev.lengthComputable && onProgress) {
+          onProgress(ev.loaded / ev.total);
+        }
+      };
+      xhr.onload = function () {
+        if (xhr.status >= 200 && xhr.status < 300) resolve();
+        else reject(new Error("Cloud upload returned status " + xhr.status));
+      };
+      xhr.onerror = function () { reject(new Error("NETWORK_CORS_ERROR")); };
+      xhr.send(body);
+    });
+  }
+
+  async function putWithProgress(signedUrl, body, contentType, onProgress) {
+    var mime = contentType || "application/octet-stream";
+    var isLocalHost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+    if (isLocalHost) {
+      return sendXhrPut("/api/r2-proxy", body, { "Content-Type": mime, "x-r2-signed-url": signedUrl }, onProgress);
+    }
+    try {
+      return await sendXhrPut(signedUrl, body, { "Content-Type": mime }, onProgress);
+    } catch (err) {
+      if (err && err.message === "NETWORK_CORS_ERROR" && (!body || body.size <= 4.2 * 1024 * 1024)) {
+        return sendXhrPut("/api/r2-proxy", body, { "Content-Type": mime, "x-r2-signed-url": signedUrl }, onProgress);
+      }
+      throw new Error(err && err.message === "NETWORK_CORS_ERROR" ? "Network error during file upload" : (err && err.message) || "Upload failed");
+    }
+  }
+
+  function buildTagsList(caption, explicitInput) {
+    var seen = {};
+    var out = [];
+    function pushTag(raw) {
+      var clean = String(raw || "").trim().replace(/^#+/, "");
+      if (!clean) return;
+      var key = clean.toLowerCase();
+      if (!seen[key]) {
+        seen[key] = true;
+        out.push(clean);
+      }
+    }
+    var hashMatches = String(caption || "").match(/#([A-Za-z0-9_]+)/g) || [];
+    hashMatches.forEach(pushTag);
+    var fromExplicit = String(explicitInput || "").split(/[\s,]+/);
+    fromExplicit.forEach(pushTag);
+    return out.slice(0, 12);
+  }
+
+  function renderRecentTray() {
+    if (!recentPublished.length) {
+      recentTray.hidden = true;
+      return;
+    }
+    recentTray.hidden = false;
+    recentList.innerHTML = "";
+    recentPublished.forEach(function (item) {
+      var row = document.createElement("div");
+      row.className = "recent-item";
+
+      var left = document.createElement("div");
+      left.className = "recent-left";
+
+      var img = document.createElement("img");
+      img.className = "recent-thumb";
+      img.src = item.thumb || "/assets/favicon-96x96.png";
+      img.alt = "";
+
+      var meta = document.createElement("div");
+      meta.className = "recent-meta";
+      var tit = document.createElement("div");
+      tit.className = "recent-title";
+      tit.textContent = item.title;
+      var sub = document.createElement("div");
+      sub.className = "recent-sub";
+      sub.textContent = item.category + " · " + (item.isVideo ? "Video" : "Photo");
+      meta.appendChild(tit);
+      meta.appendChild(sub);
+
+      left.appendChild(img);
+      left.appendChild(meta);
+
+      var acts = document.createElement("div");
+      acts.className = "recent-acts";
+
+      var openA = document.createElement("a");
+      openA.href = item.path;
+      openA.className = "pill-btn";
+      openA.textContent = "Open ↗";
+
+      var copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "pill-btn is-soft";
+      copyBtn.textContent = "Copy URL";
+      copyBtn.addEventListener("click", function () {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(item.fullUrl).then(function () {
+          copyBtn.textContent = "Copied!";
+          setTimeout(function () { copyBtn.textContent = "Copy URL"; }, 1600);
+        }).catch(function () {});
+      });
+
+      acts.appendChild(openA);
+      acts.appendChild(copyBtn);
+      row.appendChild(left);
+      row.appendChild(acts);
+      recentList.appendChild(row);
+    });
+  }
+
+  uploadForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (isUploading) return;
+    clearBanners();
+
+    if (!currentToken) {
+      window.location.href = "/login?redirect=/upload";
+      return;
+    }
+
+    if (!selectedMedia) {
+      showErr("Please select a photo or short video to upload.");
+      return;
+    }
+
+    var caption = captionInput.value.trim();
+    if (!caption) {
+      showErr("Please add a title or caption for your post.");
+      captionInput.focus();
+      return;
+    }
+
+    isUploading = true;
+    publishBtn.disabled = true;
+    publishBtn.textContent = "Uploading…";
+    successBox.hidden = true;
+
+    try {
+      var tagsArr = buildTagsList(caption, tagsInput.value);
+      var payload = {
+        title: caption,
+        category: categorySelect.value || "General",
+        tags: tagsArr.join(","),
+        location: locationInput.value.trim() || undefined,
+        linkPreview: activeLinkPreview || undefined,
+        fileSize: selectedMedia.file.size
+      };
+
+      var fallbackThumb = "";
+
+      if (selectedMedia.kind === "image") {
+        setProgress(10, "Optimizing image…");
+        var compressed = await compressImage(selectedMedia.file, 1440);
+        setProgress(25, "Getting upload link…");
+
+        var presImgRes = await fetch(API_BASE + "/demo/presign-image", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-auth-token": currentToken,
+            "Authorization": "Bearer " + currentToken
+          },
+          body: JSON.stringify({
+            filename: compressed.name || ("photo-" + Date.now() + ".jpg"),
+            contentType: compressed.type || "image/jpeg",
+            fileSize: compressed.size
+          })
+        });
+        var presImg = await presImgRes.json().catch(function () { return {}; });
+        if (!presImgRes.ok || !presImg.url) {
+          throw new Error(presImg.error || presImg.message || "Could not prepare photo upload.");
+        }
+
+        await putWithProgress(presImg.url, compressed, compressed.type || "image/jpeg", function (ratio) {
+          setProgress(30 + ratio * 60, "Uploading photo…");
+        });
+
+        payload.mediaType = compressed.type || "image/jpeg";
+        payload.fileSize = compressed.size;
+        payload.imageKey = presImg.key;
+        payload.imageUrl = presImg.publicUrl;
+        fallbackThumb = presImg.publicUrl;
+      } else {
+        setProgress(10, "Generating video thumbnail…");
+        var thumbBlob = await extractVideoThumbnail(selectedMedia.file, selectedMedia.duration);
+        var videoMime = selectedMedia.mimeType || selectedMedia.file.type || "video/mp4";
+
+        setProgress(20, "Preparing video upload…");
+        var presVidRes = await fetch(API_BASE + "/demo/presign", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-auth-token": currentToken,
+            "Authorization": "Bearer " + currentToken
+          },
+          body: JSON.stringify({
+            video: {
+              filename: selectedMedia.file.name || ("video-" + Date.now() + ".mp4"),
+              contentType: videoMime,
+              fileSize: selectedMedia.file.size
+            },
+            thumbnail: {
+              contentType: "image/jpeg",
+              fileSize: thumbBlob.size || 1024
+            }
+          })
+        });
+        var presVid = await presVidRes.json().catch(function () { return {}; });
+        if (!presVidRes.ok || !presVid.videoUpload || !presVid.thumbUpload) {
+          throw new Error(presVid.error || presVid.message || "Could not prepare video upload.");
+        }
+
+        await putWithProgress(presVid.thumbUpload.url, thumbBlob, "image/jpeg", function (ratio) {
+          setProgress(22 + ratio * 10, "Uploading cover thumbnail…");
+        });
+
+        await putWithProgress(presVid.videoUpload.url, selectedMedia.file, videoMime, function (ratio) {
+          setProgress(32 + ratio * 58, "Uploading video…");
+        });
+
+        payload.mediaType = videoMime;
+        payload.videoKey = presVid.videoUpload.key;
+        payload.videoUrl = presVid.videoUpload.publicUrl;
+        payload.thumbnailKey = presVid.thumbUpload.key;
+        payload.thumbnailUrl = presVid.thumbUpload.publicUrl;
+        payload.duration = selectedMedia.duration;
+        payload.resolution = selectedMedia.resolution;
+        payload.width = selectedMedia.width || 0;
+        payload.height = selectedMedia.height || 0;
+        fallbackThumb = presVid.thumbUpload.publicUrl;
+      }
+
+      if (selectedMedia && selectedMedia.kind === "image" && selectedMedia.width && selectedMedia.height) {
+        payload.width = selectedMedia.width;
+        payload.height = selectedMedia.height;
+        payload.resolution = selectedMedia.resolution;
+      }
+
+      setProgress(94, "Publishing to community feed…");
+      var confRes = await fetch(API_BASE + "/demo/confirm", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-auth-token": currentToken,
+          "Authorization": "Bearer " + currentToken
+        },
+        body: JSON.stringify(payload)
+      });
+      var confData = await confRes.json().catch(function () { return {}; });
+      if (!confRes.ok || !confData.post) {
+        throw new Error(confData.error || confData.message || "Could not publish post.");
+      }
+
+      setProgress(100, "Published!");
+      var postId = confData.post._id || confData.post.id;
+      var upCode = /^[a-f0-9]{24}$/i.test(String(postId)) ? btoa(String(postId).match(/../g).map(function (b) { return String.fromCharCode(parseInt(b, 16)); }).join("")).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "") : String(postId || "");
+      var upUser = "";
+      try { var meUp = JSON.parse(localStorage.getItem("user") || "{}"); upUser = String((confData.post.userId && confData.post.userId.username) || meUp.username || "").trim().replace(/^@+/, ""); } catch (_) {}
+      var upSlug = String(confData.post.slug || confData.post.title || "").replace(/#[\w]+/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").split("-").filter(Boolean).slice(0, 4).join("-").slice(0, 36).replace(/-+$/g, "");
+      var postPath = postId ? ((upUser ? ("/@" + encodeURIComponent(upUser) + "/p/" + encodeURIComponent(upCode)) : ("/p/" + encodeURIComponent(upCode))) + (upSlug ? ("/" + encodeURIComponent(upSlug)) : "")) : "/";
+      lastPublishedUrl = window.location.origin + postPath;
+
+      var uploadedKind = selectedMedia.kind;
+      recentPublished.unshift({
+        id: postId,
+        title: (confData.post.title || caption).split("\n")[0],
+        category: confData.post.category || payload.category,
+        isVideo: uploadedKind === "video",
+        thumb: confData.post.thumbnail || fallbackThumb,
+        path: postPath,
+        fullUrl: lastPublishedUrl
+      });
+      renderRecentTray();
+
+      viewPostBtn.href = postPath;
+      successMsg.textContent = "Published cleanly under " + payload.category + (tagsArr.length ? (" with " + tagsArr.length + " tags") : "") + ".";
+      successBox.hidden = false;
+
+      clearSelectedMedia();
+      captionInput.value = "";
+      captionCount.textContent = "0 / 1200";
+      tagsInput.value = "";
+      renderDetectedHashtags("");
+      renderLinkPreview(null);
+      dismissedLinkUrl = "";
+
+      if (uploadedKind === "video") {
+        refreshDailyStatus();
+      }
+      setTimeout(resetProgress, 1200);
+    } catch (err) {
+      resetProgress();
+      showErr(err.message || "Upload failed. Please try again.");
+    } finally {
+      isUploading = false;
+      publishBtn.disabled = false;
+      publishBtn.textContent = currentToken ? "Publish Post →" : "Login to Publish →";
+    }
+  });
+
+  copyPostBtn.addEventListener("click", function () {
+    if (!lastPublishedUrl || !navigator.clipboard) return;
+    navigator.clipboard.writeText(lastPublishedUrl).then(function () {
+      copyPostBtn.textContent = "Copied!";
+      setTimeout(function () { copyPostBtn.textContent = "Copy Post Link"; }, 1800);
+    }).catch(function () {});
+  });
+
+  uploadAnotherBtn.addEventListener("click", function () {
+    successBox.hidden = true;
+    clearBanners();
+    captionInput.focus();
+  });
+})();
+</script>
+</body>
+</html>

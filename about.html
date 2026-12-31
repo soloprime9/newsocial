@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About Us — {{SITE_NAME}}</title>
+<meta name="description" content="Learn about {{SITE_NAME}} — an open multi-topic community platform where creators and everyday members share videos, photos, and real discussions.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="{{SITE_ORIGIN}}/about">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:url" content="{{SITE_ORIGIN}}/about">
+<meta property="og:title" content="About Us — {{SITE_NAME}}">
+<meta property="og:description" content="Learn about {{SITE_NAME}} — an open community for videos, photos, and real discussions.">
+<meta property="og:image" content="{{DEFAULT_COVER}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About Us — {{SITE_NAME}}">
+<meta name="twitter:description" content="Learn about {{SITE_NAME}} — an open community for videos, photos, and real discussions.">
+<meta name="twitter:image" content="{{DEFAULT_COVER}}">
+
+<link rel="icon" type="image/svg+xml" href="/assets/brand-logo.svg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{SITE_ORIGIN}}/#website",
+      "name": "{{SITE_NAME}}",
+      "url": "{{SITE_ORIGIN}}"
+    },
+    {
+      "@type": "Organization",
+      "@id": "{{SITE_ORIGIN}}/#organization",
+      "name": "{{SITE_NAME}}",
+      "url": "{{SITE_ORIGIN}}",
+      "email": "{{CONTACT_EMAIL}}",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{SITE_LOGO}}",
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "{{SITE_ORIGIN}}/about#webpage",
+      "url": "{{SITE_ORIGIN}}/about",
+      "name": "About Us — {{SITE_NAME}}",
+      "isPartOf": { "@id": "{{SITE_ORIGIN}}/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{SITE_ORIGIN}}/about#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{SITE_ORIGIN}}/" },
+        { "@type": "ListItem", "position": 2, "name": "About", "item": "{{SITE_ORIGIN}}/about" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand-row">
+      <a class="hdr-back-btn" href="/" aria-label="Back to home" title="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="brand" href="/">
+        <img src="/assets/brand-logo.svg" alt="" width="30" height="30">
+        <span>Pulse<i>Hub</i></span>
+      </a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about" aria-current="page">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/guidelines">Guidelines</a>
+      </nav>
+    </div>
+    <div class="nav-actions">
+      <a class="pill-btn" href="/login">Login</a>
+      <a class="pill-btn is-primary icon-on-mobile" href="/upload" aria-label="New Post" title="New Post">+<span class="post-plus-label"> Post</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="doc-shell">
+  <nav class="crumbs doc-crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">›</span><span id="crumbCurrent">About</span>
+  </nav>
+  <article class="doc-card">
+    <span class="doc-eyebrow">Platform Overview</span>
+    <h1>About {{SITE_NAME}}</h1>
+    <p class="doc-lead">{{SITE_NAME}} is an open, multi-topic social community where creators and everyday members share short videos, photos, and real conversations — freely accessible without mandatory login walls.</p>
+
+    <section class="doc-sec">
+      <h2>Open Community Access</h2>
+      <p>Every public feed post, creator profile, topic hub, and comment thread on <a class="doc-link" href="/">{{SITE_NAME}}</a> is open to browse directly from any device or search engine. You only need an account when you want to publish, like, comment, or reply.</p>
+    </section>
+
+    <section class="doc-sec">
+      <h2>What Makes {{SITE_NAME}} Different</h2>
+      <ul>
+        <li><strong>Unified Chronological Feed:</strong> Photos, short videos, and discussions live together on one fast, clutter-free homepage with Feed and Grid views.</li>
+        <li><strong>Clean Creator URLs:</strong> Every upload gets a permanent, human-readable link (<code>/@username/p/code/title</code>) along with shareable comment permalinks.</li>
+        <li><strong>Topic Channels &amp; Hashtags:</strong> Inline clickable <code>#hashtags</code> connect related posts into clean topic hubs (<code>/t/topic/</code>) automatically.</li>
+        <li><strong>Threaded Real Discussions:</strong> Nested replies, comment likes, and instant updates keep conversations easy to follow and discoverable in search.</li>
+      </ul>
+    </section>
+
+    <section class="doc-sec">
+      <h2>Trust, Safety &amp; Policies</h2>
+      <p>Review our <a class="doc-link" href="/guidelines">Community Guidelines</a>, <a class="doc-link" href="/terms">Terms &amp; Conditions</a>, and <a class="doc-link" href="/privacy">Privacy Policy</a> to understand how content and accounts are handled.</p>
+    </section>
+
+    <section class="doc-sec">
+      <h2>Contact Our Team</h2>
+      <p>Have feedback, account questions, or a removal request? Visit our <a class="doc-link" href="/contact">Contact page</a> or email <a class="doc-link" href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>.</p>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <span>© 2026 {{SITE_NAME}}</span>
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/guidelines">Guidelines</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

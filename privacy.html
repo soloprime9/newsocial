@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy Policy — {{SITE_NAME}}</title>
+<meta name="description" content="Read the {{SITE_NAME}} Privacy Policy covering account data, local browser storage, uploaded media hosting, security practices, and deletion requests.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="{{SITE_ORIGIN}}/privacy">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:url" content="{{SITE_ORIGIN}}/privacy">
+<meta property="og:title" content="Privacy Policy — {{SITE_NAME}}">
+<meta property="og:description" content="How {{SITE_NAME}} collects, stores, protects, and lets you remove your data.">
+<meta property="og:image" content="{{DEFAULT_COVER}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy Policy — {{SITE_NAME}}">
+<meta name="twitter:description" content="How {{SITE_NAME}} collects, stores, protects, and lets you remove your data.">
+<meta name="twitter:image" content="{{DEFAULT_COVER}}">
+
+<link rel="icon" type="image/svg+xml" href="/assets/brand-logo.svg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{SITE_ORIGIN}}/#website",
+      "name": "{{SITE_NAME}}",
+      "url": "{{SITE_ORIGIN}}"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "{{SITE_ORIGIN}}/privacy#webpage",
+      "url": "{{SITE_ORIGIN}}/privacy",
+      "name": "Privacy Policy — {{SITE_NAME}}",
+      "isPartOf": { "@id": "{{SITE_ORIGIN}}/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{SITE_ORIGIN}}/privacy#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{SITE_ORIGIN}}/" },
+        { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "{{SITE_ORIGIN}}/privacy" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand-row">
+      <a class="hdr-back-btn" href="/" aria-label="Back to home" title="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="brand" href="/">
+        <img src="/assets/brand-logo.svg" alt="" width="30" height="30">
+        <span>Pulse<i>Hub</i></span>
+      </a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy" aria-current="page">Privacy</a>
+      </nav>
+    </div>
+    <div class="nav-actions">
+      <a class="pill-btn" href="/login">Login</a>
+      <a class="pill-btn is-primary icon-on-mobile" href="/upload" aria-label="New Post" title="New Post">+<span class="post-plus-label"> Post</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="doc-shell">
+  <nav class="crumbs doc-crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">›</span><span id="crumbCurrent">Privacy Policy</span>
+  </nav>
+  <article class="doc-card">
+    <span class="doc-eyebrow">Updated December 2026</span>
+    <h1>Privacy Policy</h1>
+    <p class="doc-lead">This Privacy Policy explains how {{SITE_NAME}} ({{SITE_ORIGIN}}) collects, uses, protects, and lets you delete information when you browse or create content on the platform.</p>
+
+    <section class="doc-sec">
+      <h2>1. Information We Collect</h2>
+      <ul>
+        <li><strong>Public Browsing:</strong> You can read posts, watch videos, browse topic channels, and view profiles without creating an account.</li>
+        <li><strong>Account Details:</strong> When you sign up, we store the display name, username, email address, and cryptographically hashed password you provide.</li>
+        <li><strong>User Content:</strong> Photos, videos, captions, hashtags, comments, replies, and likes that you choose to publish are publicly visible.</li>
+        <li><strong>Local Browser Storage:</strong> Preferences such as video mute state, view layout, and your signed-in session token are kept in your browser's <code>localStorage</code>.</li>
+      </ul>
+    </section>
+
+    <section class="doc-sec">
+      <h2>2. Media Hosting, Caching &amp; Cookies</h2>
+      <p>Uploaded photos and videos are stored securely via object storage (Cloudflare R2) and delivered over HTTPS with standard CDN caching so pages load quickly worldwide. We do not sell your personal email or account data to third parties. If advertising or analytics partners are enabled in the future, this policy will be updated to disclose their cookies and opt-out controls.</p>
+    </section>
+
+    <section class="doc-sec">
+      <h2>3. Security</h2>
+      <p>Passwords are hashed before storage using industry-standard hashing (bcrypt), authenticated requests are protected by signed JWT tokens, and public traffic runs over HTTPS. No online system can guarantee 100% security, so please use a strong, unique password.</p>
+    </section>
+
+    <section class="doc-sec">
+      <h2>4. Your Rights &amp; Data Deletion</h2>
+      <p>You can delete your own posts at any time using the three-dots menu (<code>⋯</code>) on a post, and you can log out or clear browser storage whenever you wish. To permanently delete your account and associated personal information, email <a class="doc-link" href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> from your registered email address.</p>
+    </section>
+
+    <section class="doc-sec">
+      <h2>5. Contact &amp; Updates</h2>
+      <p>We may update this Privacy Policy as {{SITE_NAME}} grows. Questions can be sent to <a class="doc-link" href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> or via our <a class="doc-link" href="/contact">Contact page</a>.</p>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <span>© 2026 {{SITE_NAME}}</span>
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/guidelines">Guidelines</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

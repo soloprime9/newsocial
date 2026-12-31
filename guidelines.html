@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Community Guidelines — {{SITE_NAME}}</title>
+<meta name="description" content="Community Guidelines for {{SITE_NAME}} keeping videos, photos, and threaded discussions respectful, authentic, safe, and free from spam.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="{{SITE_ORIGIN}}/guidelines">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:url" content="{{SITE_ORIGIN}}/guidelines">
+<meta property="og:title" content="Community Guidelines — {{SITE_NAME}}">
+<meta property="og:description" content="Simple rules that keep {{SITE_NAME}} open, helpful, and safe for everyone.">
+<meta property="og:image" content="{{DEFAULT_COVER}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Community Guidelines — {{SITE_NAME}}">
+<meta name="twitter:description" content="Simple rules that keep {{SITE_NAME}} open, helpful, and safe for everyone.">
+<meta name="twitter:image" content="{{DEFAULT_COVER}}">
+
+<link rel="icon" type="image/svg+xml" href="/assets/brand-logo.svg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{SITE_ORIGIN}}/#website",
+      "name": "{{SITE_NAME}}",
+      "url": "{{SITE_ORIGIN}}"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "{{SITE_ORIGIN}}/guidelines#webpage",
+      "url": "{{SITE_ORIGIN}}/guidelines",
+      "name": "Community Guidelines — {{SITE_NAME}}",
+      "isPartOf": { "@id": "{{SITE_ORIGIN}}/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{SITE_ORIGIN}}/guidelines#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{SITE_ORIGIN}}/" },
+        { "@type": "ListItem", "position": 2, "name": "Community Guidelines", "item": "{{SITE_ORIGIN}}/guidelines" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand-row">
+      <a class="hdr-back-btn" href="/" aria-label="Back to home" title="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="brand" href="/">
+        <img src="/assets/brand-logo.svg" alt="" width="30" height="30">
+        <span>Pulse<i>Hub</i></span>
+      </a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/guidelines" aria-current="page">Guidelines</a>
+      </nav>
+    </div>
+    <div class="nav-actions">
+      <a class="pill-btn" href="/login">Login</a>
+      <a class="pill-btn is-primary icon-on-mobile" href="/upload" aria-label="New Post" title="New Post">+<span class="post-plus-label"> Post</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="doc-shell">
+  <nav class="crumbs doc-crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">›</span><span id="crumbCurrent">Community Guidelines</span>
+  </nav>
+  <article class="doc-card">
+    <span class="doc-eyebrow">Community Standards</span>
+    <h1>Community Guidelines</h1>
+    <p class="doc-lead">{{SITE_NAME}} welcomes open discussion across every topic. These simple standards keep the feed useful, respectful, and trustworthy for creators and readers alike.</p>
+
+    <section class="doc-sec">
+      <h2>1. Share Authentic, Original Posts</h2>
+      <p>Post videos, photos, and discussions you created or have permission to share. Credit original creators when referencing external work, and use clear, accurate titles and relevant <code>#hashtags</code>.</p>
+    </section>
+
+    <section class="doc-sec">
+      <h2>2. Keep Discussions Constructive</h2>
+      <ul>
+        <li>Disagree with ideas respectfully — do not harass, threaten, or dox other members.</li>
+        <li>Avoid spam, repetitive link drops, misleading clickbait, or vote/comment manipulation.</li>
+        <li>Do not impersonate real people, creators, or brands.</li>
+      </ul>
+    </section>
+
+    <section class="doc-sec">
+      <h2>3. Zero Tolerance for Harmful or Illegal Content</h2>
+      <p>Content involving illegal activity, scams, malware, explicit exploitation, graphic violence, or hate speech is strictly prohibited and will be removed.</p>
+    </section>
+
+    <section class="doc-sec">
+      <h2>4. Reporting Violations</h2>
+      <p>See something that breaks these guidelines? Email the exact post or comment URL to <a class="doc-link" href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> and our team will review it promptly.</p>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <span>© 2026 {{SITE_NAME}}</span>
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/guidelines">Guidelines</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

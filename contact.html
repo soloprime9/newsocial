@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact Us — {{SITE_NAME}}</title>
+<meta name="description" content="Contact {{SITE_NAME}} for creator support, feedback, account help, privacy inquiries, or copyright and content removal requests.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="{{SITE_ORIGIN}}/contact">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:url" content="{{SITE_ORIGIN}}/contact">
+<meta property="og:title" content="Contact Us — {{SITE_NAME}}">
+<meta property="og:description" content="Get in touch with {{SITE_NAME}} for creator support, feedback, or copyright and policy inquiries.">
+<meta property="og:image" content="{{DEFAULT_COVER}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact Us — {{SITE_NAME}}">
+<meta name="twitter:description" content="Get in touch with {{SITE_NAME}} for creator support, feedback, or copyright and policy inquiries.">
+<meta name="twitter:image" content="{{DEFAULT_COVER}}">
+
+<link rel="icon" type="image/svg+xml" href="/assets/brand-logo.svg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{SITE_ORIGIN}}/#website",
+      "name": "{{SITE_NAME}}",
+      "url": "{{SITE_ORIGIN}}"
+    },
+    {
+      "@type": "ContactPage",
+      "@id": "{{SITE_ORIGIN}}/contact#webpage",
+      "url": "{{SITE_ORIGIN}}/contact",
+      "name": "Contact Us — {{SITE_NAME}}",
+      "isPartOf": { "@id": "{{SITE_ORIGIN}}/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{SITE_ORIGIN}}/contact#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{SITE_ORIGIN}}/" },
+        { "@type": "ListItem", "position": 2, "name": "Contact", "item": "{{SITE_ORIGIN}}/contact" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand-row">
+      <a class="hdr-back-btn" href="/" aria-label="Back to home" title="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="brand" href="/">
+        <img src="/assets/brand-logo.svg" alt="" width="30" height="30">
+        <span>Pulse<i>Hub</i></span>
+      </a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact" aria-current="page">Contact</a>
+        <a href="/guidelines">Guidelines</a>
+      </nav>
+    </div>
+    <div class="nav-actions">
+      <a class="pill-btn" href="/login">Login</a>
+      <a class="pill-btn is-primary icon-on-mobile" href="/upload" aria-label="New Post" title="New Post">+<span class="post-plus-label"> Post</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="doc-shell">
+  <nav class="crumbs doc-crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">›</span><span id="crumbCurrent">Contact</span>
+  </nav>
+  <article class="doc-card">
+    <span class="doc-eyebrow">Community Support</span>
+    <h1>Contact {{SITE_NAME}}</h1>
+    <p class="doc-lead">Questions about your account, community policies, or content published on {{SITE_NAME}}? Reach out directly using the channels below.</p>
+
+    <div class="doc-grid">
+      <div class="doc-box">
+        <h2>General &amp; Creator Support</h2>
+        <p>For account help, profile updates, bug reports, or product feedback, email <a class="doc-link" href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>.</p>
+      </div>
+      <div class="doc-box">
+        <h2>Copyright &amp; Content Removal</h2>
+        <p>To report policy violations or request removal of a post or comment, send the exact URL (e.g. <code>/@username/p/code/title</code>) and reason to <a class="doc-link" href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>.</p>
+      </div>
+      <div class="doc-box">
+        <h2>Privacy &amp; Data Deletion</h2>
+        <p>To request deletion of your account or stored personal data, email us from your registered address at <a class="doc-link" href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>.</p>
+      </div>
+      <div class="doc-box">
+        <h2>Response Window</h2>
+        <p>We review urgent safety, privacy, and DMCA/copyright requests promptly — usually within 24–72 hours.</p>
+      </div>
+    </div>
+
+    <section class="doc-sec">
+      <h2>Helpful Links</h2>
+      <p>Before writing in, you may also want to check our <a class="doc-link" href="/about">About page</a>, <a class="doc-link" href="/guidelines">Community Guidelines</a>, <a class="doc-link" href="/terms">Terms &amp; Conditions</a>, or <a class="doc-link" href="/privacy">Privacy Policy</a>.</p>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <span>© 2026 {{SITE_NAME}}</span>
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/guidelines">Guidelines</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
