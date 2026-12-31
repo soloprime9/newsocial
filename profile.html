@@ -311,7 +311,8 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
     var shareBtn = document.getElementById("shareProfileBtn");
     if (shareBtn && profile && profile.user) {
       shareBtn.addEventListener("click", function () {
-        var shareUrl = "http://localhost:3001/profile/" + encodeURIComponent(profile.user.username);
+        var shareOrigin = (window.__SITE_CONFIG__ && window.__SITE_CONFIG__.siteOrigin) || window.location.origin;
+        var shareUrl = shareOrigin.replace(/\/+$/, "") + "/u/" + encodeURIComponent(profile.user.username) + "/";
         if (navigator.share) {
           navigator.share({ title: profile.user.displayName + " (@" + profile.user.username + ")", url: shareUrl }).catch(function () { });
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
