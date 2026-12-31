@@ -2,7 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "builds": [
-    { "src": "server.js", "use": "@vercel/node" }
+    {
+      "src": "server.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "*.html",
+          "assets/**",
+          "robots.txt",
+          "favicon.ico"
+        ]
+      }
+    }
   ],
   "routes": [
     { "src": "/(.*)", "dest": "server.js" }
