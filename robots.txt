@@ -5,4 +5,4 @@ Disallow: /upload
 Disallow: /login
 Disallow: /signup
 
-Sitemap: http://localhost:3001/sitemap.xml
+Sitemap: https://www.fondpeace.com/sitemap.xml
