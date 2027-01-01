@@ -464,15 +464,39 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
       statsRow.appendChild(openLink);
       body.appendChild(statsRow);
 
+      var rawT = String(p.title || "").replace(/\r\n/g, "\n").trim();
+      var rawD = String(p.description || "").replace(/\r\n/g, "\n").trim();
+      var headline = "";
+      var bodyText = "";
+      if (rawD && rawD !== rawT) {
+        headline = rawT.replace(/\s+/g, " ").trim();
+        bodyText = rawD;
+      } else if (rawT.indexOf("\n") !== -1) {
+        var tLines = rawT.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+        headline = tLines[0] || "";
+        bodyText = tLines.slice(1).join("\n").trim();
+      } else {
+        headline = rawT;
+      }
+      if (headline.length > 96) {
+        var origH = headline;
+        var cutH = headline.slice(0, 90).trim();
+        var spH = cutH.lastIndexOf(" ");
+        if (spH >= 36) cutH = cutH.slice(0, spH);
+        headline = cutH.replace(/[\s\-–—|:.,;!?]+$/g, "") + "…";
+        if (!bodyText) bodyText = origH;
+      }
+      if (!headline) headline = p.kind === "video" ? "Video Post" : "Photo Post";
+
       var h2 = document.createElement("h2");
       h2.className = "scard-title";
-      h2.textContent = p.title;
+      h2.textContent = headline;
       body.appendChild(h2);
 
-      if (p.description && p.description !== p.title) {
+      if (bodyText) {
         var desc = document.createElement("p");
         desc.className = "scard-desc";
-        desc.textContent = p.description;
+        desc.textContent = bodyText.length > 360 ? bodyText.slice(0, 357).replace(/\s+\S*$/, "") + "…" : bodyText;
         body.appendChild(desc);
       }
 

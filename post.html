@@ -1418,7 +1418,16 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
       cTopicEl.textContent = "#" + topicSlug;
       cTopicEl.href = "/tag/" + encodeURIComponent(topicSlug);
     }
-    if (crumbCurrent) crumbCurrent.textContent = String(norm.title || "Post").split("\n")[0].slice(0, 48);
+    if (crumbCurrent) {
+      var rawCrumb = String(norm.title || "Post").replace(/\r\n/g, "\n").split("\n")[0].trim();
+      if (rawCrumb.length > 48) {
+        var cutC = rawCrumb.slice(0, 46).trim();
+        var spC = cutC.lastIndexOf(" ");
+        if (spC >= 20) cutC = cutC.slice(0, spC);
+        rawCrumb = cutC.replace(/[\s\-–—|:.,;!?]+$/g, "") + "…";
+      }
+      crumbCurrent.textContent = rawCrumb;
+    }
 
     // Preserve server-rendered SEO, concise headline, nested comments & DiscussionForumPosting JSON-LD
     if (!HAS_SSR_POST) {
