@@ -396,8 +396,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
       subDiv.appendChild(tEl);
       var pCode = /^[a-f0-9]{24}$/i.test(String(p.id)) ? btoa(String(p.id).match(/../g).map(function (b) { return String.fromCharCode(parseInt(b, 16)); }).join("")).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "") : String(p.id);
       var pSlug = String(p.slug || p.title || "").replace(/#[\w]+/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").split("-").filter(Boolean).slice(0, 4).join("-").slice(0, 36).replace(/-+$/, "");
-      var pUser = (profile && profile.user && profile.user.username) ? String(profile.user.username).trim().replace(/^@+/, "") : "";
-      var pBase = pUser ? ("/@" + encodeURIComponent(pUser) + "/p/" + encodeURIComponent(pCode)) : ("/p/" + encodeURIComponent(pCode));
+      var pBase = "/p/" + encodeURIComponent(pCode);
       var pHref = pBase + (pSlug ? "/" + encodeURIComponent(pSlug) : "");
       var openTop = document.createElement("a");
       openTop.href = pHref;

@@ -1402,8 +1402,7 @@
         var qs = queryApi ? ("?api=" + encodeURIComponent(queryApi)) : "";
         var code = encodeShortId(post.id);
         var s = getPostTitleSlug(post);
-        var h = (post.user && post.user.handle) ? String(post.user.handle).trim().replace(/^@+/, "") : "";
-        var base = h ? ("/@" + encodeURIComponent(h) + "/p/" + encodeURIComponent(code)) : ("/p/" + encodeURIComponent(code));
+        var base = "/p/" + encodeURIComponent(code);
         return base + (s ? ("/" + encodeURIComponent(s)) : "") + qs;
       }
 

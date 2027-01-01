@@ -443,8 +443,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
     var qs = queryApi ? ("?api=" + encodeURIComponent(queryApi)) : "";
     var code = encodeShortId(postId);
     var sl = shortPostSlug(slugOrTitle || "");
-    var h = String(handle || (state.post && state.post.user && state.post.user.handle) || "").trim().replace(/^@+/, "");
-    var base = h ? ("/@" + encodeURIComponent(h) + "/p/" + encodeURIComponent(code)) : ("/p/" + encodeURIComponent(code));
+    var base = "/p/" + encodeURIComponent(code);
     return base + (sl ? ("/" + encodeURIComponent(sl)) : "") + qs;
   }
 
