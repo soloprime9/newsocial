@@ -754,10 +754,10 @@ header{
 
     sideName.textContent = dname;
     sideHandle.textContent = "@" + uname;
-    sideProfileLink.href = "/profile/" + encodeURIComponent(uname);
+    sideProfileLink.href = "/user/" + encodeURIComponent(uname);
 
     authNavChip.textContent = "@" + uname;
-    authNavChip.href = "/profile/" + encodeURIComponent(uname);
+    authNavChip.href = "/user/" + encodeURIComponent(uname);
 
     var tagl = (user.tagline || "").trim();
     if (tagl) {

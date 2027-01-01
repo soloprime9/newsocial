@@ -283,7 +283,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
 
     if (tok && loggedHandle && authNavChip) {
       authNavChip.textContent = "@" + loggedHandle;
-      authNavChip.href = "/profile/" + encodeURIComponent(loggedHandle);
+      authNavChip.href = "/user/" + encodeURIComponent(loggedHandle);
       var updateNavChip = document.getElementById("updateNavChip");
       if (updateNavChip) updateNavChip.hidden = false;
     }
@@ -312,7 +312,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
     if (shareBtn && profile && profile.user) {
       shareBtn.addEventListener("click", function () {
         var shareOrigin = (window.__SITE_CONFIG__ && window.__SITE_CONFIG__.siteOrigin) || window.location.origin;
-        var shareUrl = shareOrigin.replace(/\/+$/, "") + "/u/" + encodeURIComponent(profile.user.username) + "/";
+        var shareUrl = shareOrigin.replace(/\/+$/, "") + "/user/" + encodeURIComponent(profile.user.username);
         if (navigator.share) {
           navigator.share({ title: profile.user.displayName + " (@" + profile.user.username + ")", url: shareUrl }).catch(function () { });
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -485,7 +485,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
           if (!slug) return;
           var a = document.createElement("a");
           a.className = "scard-tag";
-          a.href = "/t/" + encodeURIComponent(slug) + "/";
+          a.href = "/tag/" + encodeURIComponent(slug);
           a.textContent = "#" + clean;
           tagsRow.appendChild(a);
         });

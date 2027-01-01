@@ -1771,7 +1771,7 @@
               }
               var tLink = document.createElement("a");
               tLink.className = "tag-link";
-              tLink.href = "/t/" + encodeURIComponent(slug) + "/";
+              tLink.href = "/tag/" + encodeURIComponent(slug);
               tLink.textContent = label;
               container.appendChild(tLink);
             })(part.slice(1), part);
@@ -1966,7 +1966,7 @@
         cRow.className = "creator-row";
         var uEl = document.createElement(post.user.handle ? "a" : "span");
         uEl.className = "username";
-        if (post.user.handle) uEl.href = "/u/" + encodeURIComponent(post.user.handle) + "/";
+        if (post.user.handle) uEl.href = "/user/" + encodeURIComponent(post.user.handle);
         uEl.textContent = post.user.username;
         cRow.appendChild(uEl);
         if (post.user.verified) {
@@ -2030,7 +2030,7 @@
 
         if (post.user.handle) {
           var popProf = document.createElement("a");
-          popProf.href = "/u/" + encodeURIComponent(post.user.handle) + "/";
+          popProf.href = "/user/" + encodeURIComponent(post.user.handle);
           popProf.textContent = "View @" + post.user.handle;
           popover.appendChild(popProf);
         }
@@ -2529,7 +2529,7 @@
             var uname = (u && (u.username || u.name)) ? String(u.username || u.name).trim() : "";
             if (uname) {
               chip.textContent = "@" + uname;
-              chip.href = "/u/" + encodeURIComponent(uname) + "/";
+              chip.href = "/user/" + encodeURIComponent(uname);
               chip.title = "View @" + uname + " profile";
               return;
             }

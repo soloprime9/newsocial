@@ -577,7 +577,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
     };
 
     var authorSchema = { "@type": "Person", name: p.user.username };
-    if (p.user.handle) authorSchema.url = SITE_ORIGIN + "/profile/" + encodeURIComponent(p.user.handle);
+    if (p.user.handle) authorSchema.url = SITE_ORIGIN + "/user/" + encodeURIComponent(p.user.handle);
 
     var mediaSchema;
     if (p.kind === "video") {
@@ -697,7 +697,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
 
     var head = document.createElement("div");
     head.className = "card-head";
-    var profileHref = p.user.handle ? ("/u/" + encodeURIComponent(p.user.handle) + "/") : "";
+    var profileHref = p.user.handle ? ("/user/" + encodeURIComponent(p.user.handle)) : "";
     var avNode;
     if (p.user.avatar) {
       avNode = document.createElement("img");
@@ -923,7 +923,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
             if (seenSet) seenSet.add(slug);
             var a = document.createElement("a");
             a.className = "inline-tag";
-            a.href = "/t/" + encodeURIComponent(slug) + "/";
+            a.href = "/tag/" + encodeURIComponent(slug);
             a.textContent = part;
             targetEl.appendChild(a);
             return;
@@ -959,7 +959,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
         var slug = clean.replace(/\s+/g, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "").toLowerCase();
         var a = document.createElement("a");
         a.className = "tag-pill";
-        a.href = "/t/" + encodeURIComponent(slug) + "/";
+        a.href = "/tag/" + encodeURIComponent(slug);
         a.textContent = "#" + clean;
         tagsRow.appendChild(a);
       });
@@ -1132,7 +1132,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
       var uEl = document.createElement(handle ? "a" : "span");
       uEl.className = "comment-user";
       uEl.textContent = "@" + uname;
-      if (handle) uEl.href = "/u/" + encodeURIComponent(handle) + "/";
+      if (handle) uEl.href = "/user/" + encodeURIComponent(handle);
       meta.appendChild(uEl);
       if (c.createdAt) {
         var tm = document.createElement("time");
@@ -1416,7 +1416,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
     var cTopicEl = document.getElementById("crumbTopicLink");
     if (cTopicEl) {
       cTopicEl.textContent = "#" + topicSlug;
-      cTopicEl.href = "/t/" + encodeURIComponent(topicSlug) + "/";
+      cTopicEl.href = "/tag/" + encodeURIComponent(topicSlug);
     }
     if (crumbCurrent) crumbCurrent.textContent = String(norm.title || "Post").split("\n")[0].slice(0, 48);
 
@@ -1499,7 +1499,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
         var uname = (u && (u.username || u.name)) ? String(u.username || u.name).trim() : "";
         if (uname) {
           chip.textContent = "@" + uname;
-          chip.href = "/u/" + encodeURIComponent(uname) + "/";
+          chip.href = "/user/" + encodeURIComponent(uname);
           chip.title = "View @" + uname + " profile";
           return;
         }

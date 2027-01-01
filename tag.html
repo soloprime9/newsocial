@@ -274,7 +274,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
     var handle = u && u.username ? String(u.username).trim() : "";
     if (tok && handle && authNavChip) {
       authNavChip.textContent = "@" + handle;
-      authNavChip.href = "/profile/" + encodeURIComponent(handle);
+      authNavChip.href = "/user/" + encodeURIComponent(handle);
       if (updateNavChip) updateNavChip.hidden = false;
     }
   } catch (_) {}
@@ -326,7 +326,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
     userDiv.className = "scard-user";
     if (p.user && p.user.handle) {
       var ua = document.createElement("a");
-      ua.href = "/profile/" + encodeURIComponent(p.user.handle);
+      ua.href = "/user/" + encodeURIComponent(p.user.handle);
       ua.textContent = p.user.username;
       userDiv.appendChild(ua);
     } else {
@@ -432,7 +432,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
         if (!s) return;
         var a = document.createElement("a");
         a.className = "scard-tag";
-        a.href = "/t/" + encodeURIComponent(s) + "/";
+        a.href = "/tag/" + encodeURIComponent(s);
         a.textContent = "#" + String(tag).replace(/^#+/, "").trim();
         tRow.appendChild(a);
       });
